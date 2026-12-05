@@ -61,7 +61,7 @@
     "@storybook/addon-docs": "^10.0.0-rc.0",
     "@storybook/addon-webpack5-compiler-swc": "^1.0.2",
     "@storybook/icons": "^1.2.9",
-    "@storybook/react-webpack5": "^10.0.0-rc.0",
+    "@storybook/react-webpack5": "^11.0.2",
     "@swc/core": "^1.4.17",
     "@typescript-eslint/eslint-plugin": "^8.35.1",
     "@typescript-eslint/parser": "^8.35.1",
