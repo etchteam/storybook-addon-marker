@@ -1,19 +1,19 @@
 import markerSDK from '@marker.io/browser';
 import { CommentIcon } from '@storybook/icons';
 import React, { useCallback, useEffect, useState } from 'react';
-import { IconButton } from 'storybook/internal/components';
+import { Button } from 'storybook/internal/components';
 import { useChannel, useGlobals } from 'storybook/manager-api';
 import { styled } from 'storybook/theming';
 
 import { EVENTS, TOOL_ID } from './constants';
 import { hideDefaultMarkerButton } from './hideDefaultMarkerButton';
 
-const IconButtonWithLabel = styled(IconButton)(() => ({
+const ButtonWithLabel = styled(Button)(() => ({
   display: 'inline-flex',
   alignItems: 'center',
 }));
 
-const IconButtonLabel = styled.div(({ theme }) => ({
+const ButtonLabel = styled.div(({ theme }) => ({
   display: 'inline-block',
   textDecoration: 'none',
   padding: '10px 5px',
@@ -70,9 +70,15 @@ export default function FeedbackButton() {
   }, [project, markerLoaded]);
 
   return markerLoaded ? (
-    <IconButtonWithLabel key={TOOL_ID} onClick={handleSendFeedback}>
+    <ButtonWithLabel
+      key={TOOL_ID}
+      variant="ghost"
+      padding="small"
+      ariaLabel={false}
+      onClick={handleSendFeedback}
+    >
       <CommentIcon />
-      <IconButtonLabel>Feedback</IconButtonLabel>
-    </IconButtonWithLabel>
+      <ButtonLabel>Feedback</ButtonLabel>
+    </ButtonWithLabel>
   ) : null;
 }
